@@ -33,9 +33,17 @@ class InvoiceType(str, Enum):
 
 class Invoice(Base):
     """Invoice model representing both sales and purchase invoices."""
-    
+
     __tablename__ = "invoices"
-    
+
+    # User reference
+    user_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("users.id"),
+        nullable=False,
+        comment="User ID who owns this invoice"
+    )
+
     # Basic invoice information
     invoice_number: Mapped[str] = mapped_column(
         String(100),
@@ -186,6 +194,7 @@ class Invoice(Base):
     )
     
     # Relationships
+    user: Mapped["User"] = relationship("User", back_populates="invoices")
     items: Mapped[List["InvoiceItem"]] = relationship(
         "InvoiceItem",
         back_populates="invoice",

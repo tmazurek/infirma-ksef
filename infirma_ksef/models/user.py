@@ -4,11 +4,11 @@ User model for application authentication and settings.
 
 from datetime import datetime
 from decimal import Decimal
-from typing import Optional
+from typing import List, Optional
 
 from sqlalchemy import Boolean, DateTime, Numeric, String, Text
 from sqlalchemy import JSON
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base
 
@@ -143,7 +143,19 @@ class User(Base):
         nullable=True,
         comment="KSeF integration settings"
     )
-    
+
+    # Relationships
+    invoices: Mapped[List["Invoice"]] = relationship(
+        "Invoice",
+        back_populates="user",
+        cascade="all, delete-orphan"
+    )
+    interactive_sessions: Mapped[List["InteractiveSession"]] = relationship(
+        "InteractiveSession",
+        back_populates="user",
+        cascade="all, delete-orphan"
+    )
+
     def __repr__(self) -> str:
         return f"<User(email={self.email}, company={self.company_name})>"
     

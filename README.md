@@ -58,7 +58,8 @@ This application automates the accounting workflow for self-employed professiona
 
 6. **Run the application**
    ```bash
-   uvicorn infirma_ksef.main:app --reload
+   BE:python -m uvicorn infirma_ksef.main:app --reload
+   FE: npm run dev
    ```
 
 ## 📋 Features

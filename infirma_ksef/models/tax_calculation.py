@@ -30,9 +30,17 @@ class TaxType(str, Enum):
 
 class TaxCalculation(Base):
     """Monthly tax calculations (VAT, PIT)."""
-    
+
     __tablename__ = "tax_calculations"
-    
+
+    # User reference
+    user_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("users.id"),
+        nullable=False,
+        comment="User ID"
+    )
+
     # Period information
     calculation_year: Mapped[int] = mapped_column(
         Integer,
@@ -150,9 +158,17 @@ class TaxCalculation(Base):
 
 class ZusCalculation(Base):
     """ZUS (social security) calculations."""
-    
+
     __tablename__ = "zus_calculations"
-    
+
+    # User reference
+    user_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("users.id"),
+        nullable=False,
+        comment="User ID"
+    )
+
     # Period information
     calculation_year: Mapped[int] = mapped_column(
         Integer,

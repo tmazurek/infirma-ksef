@@ -9,6 +9,11 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from infirma_ksef.api.auth import router as auth_router
+from infirma_ksef.api.invoices import router as invoices_router
+from infirma_ksef.api.tax_calculations import router as tax_router
+from infirma_ksef.api.interactive_sessions import router as interactive_sessions_router
+from infirma_ksef.api.sync import router as sync_router
+from infirma_ksef.api.offline_invoices import router as offline_invoices_router
 from infirma_ksef.config import get_settings
 from infirma_ksef.core.database import close_db, init_db
 
@@ -62,6 +67,11 @@ async def health_check():
 
 # Include API routers
 app.include_router(auth_router, prefix="/api/auth", tags=["Authentication"])
+app.include_router(invoices_router, prefix="/api/invoices", tags=["Invoices"])
+app.include_router(tax_router, prefix="/api/tax", tags=["Tax Calculations"])
+app.include_router(interactive_sessions_router)
+app.include_router(sync_router)
+app.include_router(offline_invoices_router)
 
 
 if __name__ == "__main__":
